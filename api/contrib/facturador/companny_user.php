@@ -156,6 +156,15 @@ function companny_users_load($idMasterUser, $by = array()) {
     if (count($by) == 0) {
         return false;
     }
+
+    # idMasterUser is concatenated directly into the table name below, so it
+    # must be a plain positive integer. It comes straight from the request on
+    # the public login route, and db_escape() (mysqli_real_escape_string)
+    # does not protect unquoted identifier positions from injection.
+    if (!ctype_digit((string) $idMasterUser)) {
+        return companny_users_createBasic();
+    }
+
     $where = "-";
     foreach ($by as $b => $bb) {
         $where .= sprintf(" AND %s = '%s'", db_escape($b), db_escape($bb));
