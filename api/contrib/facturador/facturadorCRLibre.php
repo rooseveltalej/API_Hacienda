@@ -528,7 +528,7 @@ function getNeighborhood() {
     $idProvince = params_get("idProvince");
     $idCanton = params_get("idCanton");
     $idDistrito = params_get("idDistrito");
-    $q = "SELECT DISTINCT(`nombreBarrio`),`idBarrio`  FROM `codificacion_mh` where `idProvincia` = '" . db_escape($idProvince) . "' and idCanton = '" . db_escape($idCanton) . "' and idDistrito = '" . $idDistrito . "'";
+    $q = "SELECT DISTINCT(`nombreBarrio`),`idBarrio`  FROM `codificacion_mh` where `idProvincia` = '" . db_escape($idProvince) . "' and idCanton = '" . db_escape($idCanton) . "' and idDistrito = '" . db_escape($idDistrito) . "'";
     $result = db_query($q, 2);
     return $result;
 }
