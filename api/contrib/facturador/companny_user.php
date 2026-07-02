@@ -131,6 +131,9 @@ function companny_users_createBasic() {
  * Generates a session key
  */
 function companny_users_generateSessionKey($idUser, $idMasterUser) {
+    if (!ctype_digit((string) $idMasterUser)) {
+        return false;
+    }
     $q = sprintf("delete from " . db_escape($idMasterUser) . "_master_sessions where idUser='" . db_escape($idUser) . "'");
     db_query($q, 0);
 
@@ -211,6 +214,10 @@ function companny_users_loadByName($idMasterUser, $compannyUserName) {
 function companny_users_confirmSessionKey($idMasterUser) {
 
     global $compannyUser;
+
+    if (!ctype_digit((string) $idMasterUser)) {
+        return false;
+    }
 
     grace_debug("Confirm the session for this user");
     $q = sprintf("SELECT *
