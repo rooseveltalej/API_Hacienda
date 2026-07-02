@@ -118,7 +118,7 @@ function getCompannyLocationInformation() {
     $idCanton = params_get("idCanton");
     $idDistrito = params_get("idDistrito");
     $idBarrio = params_get("idBarrio");
-    $q = "SELECT `nombreProvincia`,`nombreCanton`,`nombreDistrito`,`nombreBarrio` FROM `codificacion_mh` WHERE `idProvincia`='" . db_escape($idProvincia) . "' and `idCanton`='" . $idCanton . "' and `idDistrito`='" . db_escape($idDistrito) . "' and `idBarrio`='" . db_escape($idBarrio) . "'";
+    $q = "SELECT `nombreProvincia`,`nombreCanton`,`nombreDistrito`,`nombreBarrio` FROM `codificacion_mh` WHERE `idProvincia`='" . db_escape($idProvincia) . "' and `idCanton`='" . db_escape($idCanton) . "' and `idDistrito`='" . db_escape($idDistrito) . "' and `idBarrio`='" . db_escape($idBarrio) . "'";
     $result = db_query($q, 2);
     return $result;
 }
