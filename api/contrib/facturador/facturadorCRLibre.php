@@ -28,6 +28,9 @@ function getIdUser($sessionKey) {
 }
 
 function getComapannyIdUser($sessionKey, $idMasterUser) {
+    if (!ctype_digit((string) $idMasterUser)) {
+        return 0;
+    }
     $q = "SELECT `idUser` FROM `" . $idMasterUser . "_master_sessions` WHERE `sessionKey`='" . db_escape($sessionKey) . "'";
     $result = db_query($q, 2);
     $idUser = $result[0]->idUser;
@@ -712,6 +715,10 @@ function companny_getMyConsecutive() {
 function confirmSessionKey($idMasterUser) {
 
     global $compannyUser;
+
+    if (!ctype_digit((string) $idMasterUser)) {
+        return false;
+    }
 
     grace_debug("Confirm the session for this user");
     $q = sprintf("SELECT *
