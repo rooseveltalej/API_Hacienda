@@ -108,6 +108,9 @@ function getCompannyInformation() {
 
 function getCompannyInformationAdmin() {
     $idMasterUser = params_get("idMasterUser");
+    if (confirmSessionKey($idMasterUser) == false) {
+        return false;
+    }
     $q = "select `name`,`value` FROM `" . db_escape($idMasterUser) . "_master_config_companny`   WHERE name='NOMBRE' or name='NCODPAIS' or name='TIPOCAMBIO' or name='situacion' or name='TIPOCED' or name='CEDULA' or name='NOMCOMER' or name='PROVINCIA' or name='CANTON' or name='CANTON' or name='DISTRITO' or name='BARRIO' or name='SENNAS' or name='NNUMER' or name='FCODPAIS' or name='EMAIL' or name='EMAIL' or name='FNUMER' ORDER BY `" . db_escape($idMasterUser) . "_master_config_companny`.`value` ASC";
     $result = db_query($q, 2);
     return $result;
@@ -126,6 +129,9 @@ function getCompannyLocationInformation() {
 function compannyUpdateTipoCambio() {
     $idMasterUser = params_get("idMasterUser");
     $tipoCambio = params_get("tipoCambio");
+    if (confirmSessionKey($idMasterUser) == false) {
+        return false;
+    }
     $q = "UPDATE `" . db_escape($idMasterUser) . "_master_config_companny` SET `value` = '" . db_escape($tipoCambio) . "' WHERE `name`='TIPOCAMBIO'";
     $result = db_query($q, 0);
     return $result;
@@ -138,6 +144,9 @@ function compannyUpdateLocation() {
     $idDistrito = params_get("idDistrito");
     $idBarrio = params_get("idBarrio");
     $sennas = params_get("sennas");
+    if (confirmSessionKey($idMasterUser) == false) {
+        return false;
+    }
     $q = "UPDATE `" . $idMasterUser . "_master_config_companny` SET `value` = '" . db_escape($idProvincia) . "' WHERE `name`='PROVINCIA'";
     db_query($q, 0);
     $q = "UPDATE `" . $idMasterUser . "_master_config_companny` SET `value` = '" . db_escape($idCanton) . "' WHERE `name`='CANTON'";
@@ -161,6 +170,10 @@ function compannyUpdateInformation() {
     $fax = params_get("fax");
     $tipoCedula = params_get("tipoCedula");
     $cedula = params_get("cedula");
+
+    if (confirmSessionKey($idMasterUser) == false) {
+        return false;
+    }
 
     $q = "UPDATE `" . db_escape($idMasterUser) . "_master_config_companny` SET `value` = '" . db_escape($nombre) . "' WHERE `name`='NOMBRE'";
     db_query($q, 0);
@@ -355,6 +368,10 @@ function companny_add_master_Consecutive() {
     $iam = params_get("iam");
     $idMasterUser = params_get('idMasterUser');
     $idUser = db_escape(params_get('idUser'));
+
+    if (confirmSessionKey($idMasterUser) == false) {
+        return false;
+    }
 
     $q = "INSERT INTO `" . $idMasterUser . "_master_consecutive` (`idConsecutivo`, `ENV`, `companyName`, `numeroConsecutivo`, `tipoComprobante`, `idUser`) "
             . "VALUES "
